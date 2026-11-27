@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MPX · Money &amp; People</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<section id="login" hidden>
+  <img class="logo" src="assets/logo.png" alt="Money &amp; People, established 2025">
+  <p class="tag">SYSTEMS • DATABASE • NETWORK</p>
+  <form class="box" id="lform">
+    <p id="lmsg" style="text-align:center;opacity:.85"></p>
+    <div id="nrow"><label for="lname">Name</label><input type="text" id="lname" autocomplete="username"></div>
+    <div><label for="lpass">Passcode</label><input type="password" id="lpass" autocomplete="current-password"></div>
+    <div id="crow"><label for="lpass2">Confirm passcode</label><input type="password" id="lpass2" autocomplete="new-password"></div>
+    <p class="err" id="lerr" role="alert"></p>
+    <button class="btn" type="submit" id="lbtn">Sign in</button>
+    <button class="link" type="button" id="lreset">Forgot passcode? Reset account</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <aside id="side"><div class="brand"><div><span class="mk">MPX.</span><small>MONEY &amp; PEOPLE</small></div><button class="btn ic gh sm" id="coll" aria-label="Collapse sidebar"></button></div><nav id="nav" aria-label="Main"></nav><div class="sfoot"><div class="status"><i class="dot ok"></i><span>Saved on this device</span></div><span id="who" hidden></span><button id="thm" hidden></button><button id="out" hidden></button></div></aside>
+<nav id="bottom"><a href="#dashboard">Home</a><a href="#money">Money</a><a href="#training">Training</a><a href="#business">Business</a><button data-menu="1">More</button></nav>
+
+  <main class="wrap"><div id="topbar"><button class="btn ic gh mbtn" data-menu="1" aria-label="Menu" id="mbtn"></button><b class="ptitle" id="ptitle"></b><span class="sp"></span><button class="btn sec sm" id="sbtn" aria-label="Search"></button><button class="btn ic gh sm" id="bell" aria-label="Notifications"></button><button class="btn ic gh sm" id="avatar" aria-label="Profile menu"><span class="av"></span></button></div>
+  <section data-page="dashboard"><div id="pg-dashboard"></div><div data-b="drills">
+    <div class="hero">
+      <div><h2 style="margin:24px 0 6px">Drills &amp; XP</h2><p class="mute">Do the drills, earn XP, keep the streak.</p></div>
+      <div class="streak"><b id="streak">0</b> day streak<p style="opacity:.7;font-size:14px">Best: <span id="best">0</span></p></div>
+    </div>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="card stat"><b id="xp">0</b><span class="mute">Total XP</span></div>
+      <div class="card stat"><b id="today">0</b><span class="mute">Drills today</span></div>
+      <div class="card stat"><b id="jn">0</b><span class="mute">Log entries</span></div>
+      <div class="card stat"><b id="wr">0</b><span class="mute">Weekly reviews</span></div>
+    </div>
+    <h2>Today’s drills</h2>
+    <div class="grid g2" id="tracks"></div>
+    <p class="rule">Don’t chase money before you understand money. Don’t chase influence before you understand people. Don’t chase a business before you can create value and say why it matters in one sentence.</p>
+  </div></section>
+
+  <section data-page="money" hidden>
+    <h1>Financial Command</h1>
+    <div class="grid g4" style="margin-top:16px">
+      <div class="card stat"><b id="m-net">€0</b><span class="mute">Available balance</span></div>
+      <div class="card stat"><b id="m-in">€0</b><span class="mute">Earned this month</span></div>
+      <div class="card stat"><b class="neg" id="m-out">€0</b><span class="mute">Spent this month</span></div>
+      <div class="card stat"><b id="m-save">€0</b><span class="mute">Saved in total</span></div>
+    </div>
+    <h2>Add entry</h2>
+    <div class="form" style="--c:4">
+      <select id="t-type"><option value="in">Earned</option><option value="out">Spent</option><option value="save">Saved</option></select>
+      <input type="number" id="t-amt" placeholder="Amount (€)" inputmode="decimal" step="0.01">
+      <input type="text" id="t-cat" placeholder="Category">
+      <input type="text" id="t-note" placeholder="Note">
+      <button class="btn" id="t-add">Add</button>
+    </div>
+    <div id="t-list"></div><div id="pg-fin-x"></div>
+  </section>
+
+  <section data-page="network" hidden>
+    <h1>Network</h1>
+    <p class="mute" style="margin-top:8px">The people who matter, and when you last spoke. Anyone untouched for 14 days gets flagged.</p>
+    <h2>Add person</h2>
+    <div class="form" style="--c:3">
+      <input type="text" id="p-name" placeholder="Name">
+      <input type="text" id="p-rel" placeholder="Who they are (mate, customer, mentor)">
+      <input type="text" id="p-note" placeholder="Notes">
+      <button class="btn" id="p-add">Add</button>
+    </div>
+    <div id="p-list"></div>
+  </section>
+
+  <section data-page="business" hidden>
+    <h1>Business HQ</h1><div id="pg-bhq"></div><h2>Sales pipeline</h2>
+    <div class="grid g4" style="margin-top:16px">
+      <div class="card stat"><b id="b-open">0</b><span class="mute">Open leads</span></div>
+      <div class="card stat"><b id="b-won">0</b><span class="mute">Won</span></div>
+      <div class="card stat"><b id="b-pipe">€0</b><span class="mute">Pipeline value</span></div>
+      <div class="card stat"><b id="b-rev">€0</b><span class="mute">Won value</span></div>
+    </div>
+    <h2>Add lead</h2>
+    <div class="form" style="--c:3">
+      <input type="text" id="b-name" placeholder="Business or person">
+      <input type="text" id="b-offer" placeholder="What you’re offering">
+      <input type="number" id="b-val" placeholder="Value (€)" inputmode="decimal">
+      <button class="btn" id="b-add">Add</button>
+    </div>
+    <div id="b-list"></div>
+  </section>
+
+  <section data-page="log" hidden>
+    <h1>After-action log</h1>
+    <div class="form" style="margin-top:16px;--c:1">
+      <select id="jtype"><option>Journal</option><option>Weekly review</option><option>Monthly review</option></select>
+      <textarea id="jtext" rows="4" placeholder="What happened, what worked, what you’ll change next."></textarea>
+      <button class="btn" id="jsave">Save entry (+15 XP)</button>
+    </div>
+    <div id="entries"></div>
+  </section>
+
+  <section data-page="data" hidden>
+    <h1>Settings</h1>
+    <div class="seg" role="tablist" style="margin-top:14px"><button role="tab" data-tab-btn="backup" aria-selected="true">Backup</button><button role="tab" data-tab-btn="prefs" aria-selected="false">Preferences</button></div>
+    <div id="prefs" hidden><div class="card" style="margin-top:16px">
+     <div class="row" style="border:0;align-items:center"><div class="grow"><b>Dark mode</b><p class="mute">Dark is the primary theme.</p></div><label class="sw"><input type="checkbox" id="pf-dark" aria-label="Dark mode"><i></i></label></div>
+     <div class="row" style="align-items:center"><div class="grow"><b>Compact sidebar</b><p class="mute">Icons only on desktop.</p></div><label class="sw"><input type="checkbox" id="pf-coll" aria-label="Compact sidebar"><i></i></label></div>
+     <div class="row" style="align-items:center"><div class="grow"><b>Backup reminders</b><p class="mute">Show a banner when your last backup is over 7 days old.</p></div><label class="sw"><input type="checkbox" id="pf-bk" aria-label="Backup reminders"><i></i></label></div></div>
+     <div class="card" style="margin-top:12px"><h3>Start page</h3><label class="drill" style="display:block"><input type="radio" name="pf-start" value="dashboard"> Overview</label><label class="drill" style="display:block"><input type="radio" name="pf-start" value="money"> Finance</label><label class="drill" style="display:block"><input type="radio" name="pf-start" value="training"> Training</label></div></div>
+    <div id="backup">
+    <p class="mute" style="margin-top:8px">Everything lives on this device. Copy a backup, or paste one in to restore it on another device.</p>
+    <h2>Backup</h2>
+    <textarea id="d-box" rows="8" placeholder="Backup appears here"></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn" id="d-exp">Create backup</button><button class="ghost" id="d-copy">Copy</button><button class="ghost" id="d-imp">Restore from box</button>
+    </div>
+    <p class="mute" id="d-msg" style="margin-top:8px"></p>
+    <div class="foot"><span class="tag">SYSTEMS • DATABASE • NETWORK</span><button class="ghost" id="reset">Reset all data</button></div></div>
+  </section>
+<section data-page="training" hidden id="pg-training"></section><section data-page="trading" hidden id="pg-trading"></section><section data-page="habits" hidden id="pg-habits"></section><section data-page="learning" hidden id="pg-learning"></section><section data-page="goals" hidden id="pg-goals"></section>
+  </main>
+</div>
+
+<div id="toasts"></div><button class="fab" id="fab" aria-label="Quick add"></button>
+<script src="js/core.js"></script>
+<script src="js/modules.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/design-system.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
